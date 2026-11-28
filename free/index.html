@@ -67,5 +67,24 @@
   </div>
   <p class="copyright small">© 2026 Rhoden Ministries</p>
 </footer>
+<script>
+// Send each signup to MailerLite (Free Resources group), then continue to FormSubmit for the download email.
+(function () {
+  var f = document.getElementById("signup"), sent = false;
+  f.addEventListener("submit", function (e) {
+    if (sent || f.querySelector('[name="_honey"]').value) return;
+    e.preventDefault(); sent = true;
+    var b = f.querySelector("button"); b.disabled = true; b.textContent = "Sending…";
+    var body = new URLSearchParams();
+    body.append("fields[email]", f.email.value);
+    body.append("fields[name]", f.Name.value);
+    body.append("ml-submit", "1"); body.append("anticsrf", "true");
+    var go = function () { f.submit(); };
+    var t = setTimeout(go, 4000);
+    fetch("https://assets.mailerlite.com/jsonp/2832177/forms/205426452441597172/subscribe", { method: "POST", mode: "no-cors", body: body })
+      .catch(function () {}).then(function () { clearTimeout(t); go(); });
+  });
+})();
+</script>
 </body>
 </html>
